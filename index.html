@@ -619,7 +619,16 @@
                             Informações de Contato
                         </h2>
                         
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div>
+                                <label class="btg-label">Nome do contato principal *</label>
+                                <input type="text" name="nome-contato" id="nome-contato" 
+                                       class="btg-input w-full" required data-validate="required"
+                                       placeholder="Nome completo do responsável">
+                                <p class="text-xs text-gray-500 mt-1">Pessoa responsável pelo contato</p>
+                                <div class="validation-message text-sm mt-1 hidden"></div>
+                            </div>
+                            
                             <div>
                                 <label class="btg-label">E-mail principal da conta *</label>
                                 <input type="email" name="email" id="email" 
@@ -788,6 +797,36 @@
                             </div>
                         </div>
 
+                        <!-- Informações do Assessor -->
+                        <div class="mt-6">
+                            <label class="btg-label">Já possui assessor de investimentos?</label>
+                            <div class="mt-3 space-y-3">
+                                <div class="flex items-center">
+                                    <input id="assessor-sim" name="possui-assessor" type="radio" value="sim" 
+                                           class="h-4 w-4 text-blue-500 border-gray-300 focus:ring-blue-500 focus:ring-2"
+                                           onchange="toggleAssessorField(true)">
+                                    <label for="assessor-sim" class="ml-3 text-sm text-gray-700 cursor-pointer font-medium">Sim</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input id="assessor-nao" name="possui-assessor" type="radio" value="nao" 
+                                           class="h-4 w-4 text-blue-500 border-gray-300 focus:ring-blue-500 focus:ring-2"
+                                           onchange="toggleAssessorField(false)">
+                                    <label for="assessor-nao" class="ml-3 text-sm text-gray-700 cursor-pointer font-medium">Não</label>
+                                </div>
+                            </div>
+                            
+                            <!-- Campo do código do assessor (hidden inicialmente) -->
+                            <div id="assessor-code-field" class="mt-4 hidden">
+                                <label class="btg-label">Número/Código do Assessor *</label>
+                                <input type="text" name="codigo-assessor" id="codigo-assessor"
+                                       class="btg-input w-full md:w-1/2" 
+                                       placeholder="Digite o código do assessor"
+                                       data-validate="required-if-assessor">
+                                <p class="text-xs text-gray-500 mt-1">Informe o código fornecido pelo seu assessor</p>
+                                <div class="validation-message text-sm mt-1 hidden"></div>
+                            </div>
+                        </div>
+
                         <!-- Interesse em Câmbio -->
                         <div class="mt-6">
                             <label class="btg-label">Interesse em operações de câmbio? *</label>
@@ -822,12 +861,21 @@
                         </div>
 
                         <!-- Upload de Documentos -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+                            <div>
+                                <label class="btg-label">Contrato Social da Empresa</label>
+                                <input type="file" name="contrato-social" id="contrato-social" 
+                                       class="btg-file-input"
+                                       accept=".pdf,.jpg,.jpeg,.png">
+                                <p class="text-xs text-gray-500 mt-1">Contrato social atualizado da empresa</p>
+                                <div class="validation-message text-sm mt-1 hidden"></div>
+                            </div>
+                            
                             <div>
                                 <label class="btg-label">Documentos dos Representantes Legais</label>
                                 <input type="file" name="doc-representantes" id="doc-representantes" 
                                        class="btg-file-input"
-                                       accept=".pdf,.jpg,.jpeg,.png" data-validate="file" multiple>
+                                       accept=".pdf,.jpg,.jpeg,.png" multiple>
                                 <p class="text-xs text-gray-500 mt-1">RG, CPF e comprovante de endereço dos administradores</p>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
@@ -836,7 +884,7 @@
                                 <label class="btg-label">Documentos dos Usuários Master</label>
                                 <input type="file" name="doc-masters" id="doc-masters" 
                                        class="btg-file-input"
-                                       accept=".pdf,.jpg,.jpeg,.png" data-validate="file" multiple>
+                                       accept=".pdf,.jpg,.jpeg,.png" multiple>
                                 <p class="text-xs text-gray-500 mt-1">Documentos dos usuários autorizados a movimentar a conta</p>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
@@ -983,7 +1031,7 @@
                         message = 'CNPJ inválido';
                     }
                 } else if (validation === 'phone' && value) {
-                    const phoneRegex = /^\(\d{2}\)\s\d{4,5}-\d{4}$/;
+                    const phoneRegex = /^\(\d{2}\)\s\d{5}-\d{4}$/;
                     if (!phoneRegex.test(value)) {
                         isValid = false;
                         message = 'Telefone inválido. Use: (11) 99999-9999';
@@ -1108,9 +1156,21 @@
             // Aplicar máscara de telefone
             applyPhoneMask(input) {
                 let value = input.value.replace(/\D/g, '');
-                value = value.replace(/^(\d{2})(\d)/, '($1) $2');
-                value = value.replace(/(\d{4})(\d)/, '$1-$2');
-                value = value.replace(/(\d{4})-(\d)(\d{4})/, '$1$2-$3');
+                
+                // Limitar a 11 dígitos (DDD + 8 dígitos)
+                if (value.length > 10) {
+                    value = value.substring(0, 11);
+                }
+                
+                // Aplicar máscara: (XX) XXXX-XXXX
+                if (value.length <= 2) {
+                    value = value.replace(/^(\d{1,2})/, '($1');
+                } else if (value.length <= 6) {
+                    value = value.replace(/^(\d{2})(\d{1,5})/, '($1) $2');
+                } else {
+                    value = value.replace(/^(\d{2})(\d{5})(\d{1,4})/, '($1) $2-$3');
+                }
+                
                 input.value = value;
             }
 
@@ -1522,6 +1582,24 @@
             }
         `;
         document.head.appendChild(style);
+
+        // Função para controlar a exibição do campo do assessor
+        function toggleAssessorField(show) {
+            const assessorField = document.getElementById('assessor-code-field');
+            const assessorInput = document.getElementById('codigo-assessor');
+            
+            if (show) {
+                assessorField.classList.remove('hidden');
+                assessorInput.setAttribute('required', 'required');
+            } else {
+                assessorField.classList.add('hidden');
+                assessorInput.removeAttribute('required');
+                assessorInput.value = '';
+            }
+        }
+
+        // Disponibilizar função globalmente
+        window.toggleAssessorField = toggleAssessorField;
     </script>
 
 </body>
