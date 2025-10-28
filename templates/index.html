@@ -281,6 +281,128 @@
             transform: translateY(-1px);
         }
 
+        /* Loader e Modal Styles */
+        .submission-loader {
+            backdrop-filter: blur(4px);
+        }
+
+        .loader-spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .modal-backdrop {
+            backdrop-filter: blur(2px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .success-pulse {
+            animation: successPulse 3s infinite;
+        }
+
+        @keyframes successPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+        }
+
+        /* Melhorias para o modal de sucesso */
+        .modal-content {
+            animation: modalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Gradiente elegante para cards */
+        .gradient-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        /* Efeito de hover para cards das entidades */
+        .entity-card {
+            transition: all 0.3s ease;
+        }
+
+        .entity-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar-animated {
+            background: linear-gradient(90deg, #2563eb, #3b82f6, #2563eb);
+            background-size: 200% 100%;
+            animation: progressFlow 2s linear infinite;
+        }
+
+        @keyframes progressFlow {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Botão de teste */
+        #test-submit-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        #test-submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        #test-submit-btn:hover::before {
+            left: 100%;
+        }
+
+        #test-submit-btn:hover {
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+            transform: translateY(-1px);
+        }
+
         .btg-section {
             border-bottom: 1px solid #f1f5f9;
             padding: 2rem;
@@ -506,7 +628,7 @@
                     <!-- Logo em destaque -->
                     <div class="flex items-center justify-center mb-6">
                         <div class="logo-container">
-                            <img src="invest.png" alt="Invest Logo" class="h-16 w-auto object-contain drop-shadow-lg" 
+                            <img src="{{ url_for('static', filename='invest.png') }}" alt="Invest Logo" class="h-16 w-auto object-contain drop-shadow-lg" 
                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <div class="logo-fallback" style="display: none;">
                                 <div class="text-3xl font-bold text-white">INVEST</div>
@@ -570,14 +692,14 @@
                             <div>
                                 <label class="btg-label">CNPJ da empresa *</label>
                                 <input type="text" name="cnpj" id="cnpj" placeholder="00.000.000/0001-00" 
-                                       class="btg-input w-full" required data-validate="cnpj">
+                                       class="btg-input w-full" required data-api-entry=organization data-api-field="4daa1b6c62aed06a231760fd907b1ce912165346"  data-validate="cnpj">
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
 
                             <div>
                                 <label class="btg-label">Razão social da empresa *</label>
                                 <input type="text" name="razao-social" id="razao-social" 
-                                       class="btg-input w-full" required data-validate="required">
+                                       class="btg-input w-full" required data-api-entry=organization data-api-field="name" data-validate="required">
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
 
@@ -585,12 +707,12 @@
                                 <div>
                                     <label class="btg-label">Natureza Jurídica *</label>
                                     <select name="natureza-juridica" id="natureza-juridica" 
-                                            class="btg-input btg-select w-full" required data-validate="required">
+                                            class="btg-input btg-select w-full" required data-api-entry=organization data-api-field="029d26fb70b1fa6c500d8a3b2b3c120cf87bf785" data-validate="required">
                                         <option value="">Selecione...</option>
-                                        <option value="ltda">Sociedade Limitada (LTDA)</option>
-                                        <option value="sa">Sociedade Anônima (S/A)</option>
-                                        <option value="eireli">Empresa Individual (EIRELI)</option>
-                                        <option value="mei">Microempreendedor Individual (MEI)</option>
+                                        <option data-api-option = "1675" value="ltda">Sociedade Limitada (LTDA)</option>
+                                        <option data-api-option = "1676" value="sa">Sociedade Anônima (S/A)</option>
+                                        <option data-api-option = "1677" value="eireli">Empresa Individual (EIRELI)</option>
+                                        <option data-api-option = "1678" value="mei">Microempreendedor Individual (MEI)</option>
                                     </select>
                                     <div class="validation-message text-sm mt-1 hidden"></div>
                                 </div>
@@ -598,11 +720,11 @@
                                 <div>
                                     <label class="btg-label">Regime tributário *</label>
                                     <select name="regime-tributario" id="regime-tributario" 
-                                            class="btg-input btg-select w-full" required data-validate="required">
+                                            class="btg-input btg-select w-full" required data-api-entry=organization data-api-field="0350adfead1bbe3c974d3f4a13f0e2e543b2bb46" data-validate="required">
                                         <option value="">Selecione...</option>
-                                        <option value="simples">Simples Nacional</option>
-                                        <option value="presumido">Lucro Presumido</option>
-                                        <option value="real">Lucro Real</option>
+                                        <option data-api-option = "1237" value="simples">Simples Nacional</option>
+                                        <option data-api-option = "1238" value="presumido">Lucro Presumido</option>
+                                        <option data-api-option = "1239" value="real">Lucro Real</option>
                                     </select>
                                     <div class="validation-message text-sm mt-1 hidden"></div>
                                 </div>
@@ -622,7 +744,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             <div>
                                 <label class="btg-label">Nome do contato principal *</label>
-                                <input type="text" name="nome-contato" id="nome-contato" 
+                                <input type="text" name="nome-contato" id="nome-contato" data-api-entry=person data-api-field="name"
                                        class="btg-input w-full" required data-validate="required"
                                        placeholder="Nome completo do responsável">
                                 <p class="text-xs text-gray-500 mt-1">Pessoa responsável pelo contato</p>
@@ -631,7 +753,7 @@
                             
                             <div>
                                 <label class="btg-label">E-mail principal da conta *</label>
-                                <input type="email" name="email" id="email" 
+                                <input type="email" name="email" id="email" data-api-entry=person data-api-field="email"
                                        class="btg-input w-full" required data-validate="email">
                                 <p class="text-xs text-gray-500 mt-1">Será utilizado para comunicações oficiais</p>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
@@ -639,7 +761,7 @@
 
                             <div>
                                 <label class="btg-label">Telefone principal da conta *</label>
-                                <input type="tel" name="telefone" id="telefone" placeholder="(11) 99999-9999"
+                                <input type="tel" name="telefone" id="telefone" placeholder="(11) 99999-9999" data-api-entry=person data-api-field="phone"
                                        class="btg-input w-full" required data-validate="phone">
                                 <p class="text-xs text-gray-500 mt-1">Para contatos urgentes e autenticação</p>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
@@ -677,21 +799,21 @@
                                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                         <div>
                                             <label class="btg-label">Nome Completo *</label>
-                                            <input type="text" name="user_name_0" required
+                                            <input type="text" name="user_name_0" required data-api-entry=person data-api-field="name"
                                                    class="btg-input w-full"
                                                    placeholder="João Silva" data-validate="required">
                                             <div class="validation-message text-sm mt-1 hidden"></div>
                                         </div>
                                         <div>
                                             <label class="btg-label">Telefone *</label>
-                                            <input type="tel" name="user_phone_0" required
+                                            <input type="tel" name="user_phone_0" required data-api-entry=person data-api-field="phone"
                                                    class="btg-input w-full user-phone"
                                                    placeholder="(11) 99999-9999" data-validate="phone">
                                             <div class="validation-message text-sm mt-1 hidden"></div>
                                         </div>
                                         <div>
                                             <label class="btg-label">E-mail *</label>
-                                            <input type="email" name="user_email_0" required
+                                            <input type="email" name="user_email_0" required data-api-entry=person data-api-field="email"
                                                    class="btg-input w-full"
                                                    placeholder="joao@empresa.com.br" data-validate="email">
                                             <div class="validation-message text-sm mt-1 hidden"></div>
@@ -725,21 +847,21 @@
                                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                         <div>
                                             <label class="btg-label">Nome Completo *</label>
-                                            <input type="text" name="rep_name_0" required
+                                            <input type="text" name="rep_name_0" required data-api-entry=person data-api-field="name"
                                                    class="btg-input w-full"
                                                    placeholder="Maria Santos" data-validate="required">
                                             <div class="validation-message text-sm mt-1 hidden"></div>
                                         </div>
                                         <div>
                                             <label class="btg-label">Telefone *</label>
-                                            <input type="tel" name="rep_phone_0" required
+                                            <input type="tel" name="rep_phone_0" required data-api-entry=person data-api-field="phone"
                                                    class="btg-input w-full rep-phone"
                                                    placeholder="(11) 88888-8888" data-validate="phone">
                                             <div class="validation-message text-sm mt-1 hidden"></div>
                                         </div>
                                         <div>
                                             <label class="btg-label">E-mail *</label>
-                                            <input type="email" name="rep_email_0" required
+                                            <input type="email" name="rep_email_0" required data-api-entry=person data-api-field="email"
                                                    class="btg-input w-full"
                                                    placeholder="maria@empresa.com.br" data-validate="email">
                                             <div class="validation-message text-sm mt-1 hidden"></div>
@@ -765,17 +887,17 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label class="btg-label">Banco Principal *</label>
-                                <select name="banco" id="banco" 
+                                <select name="banco" id="banco" data-api-entry=deal data-api-field="e9eb2f9a4ca2bfb8b46635375529125a8e12ce4c"
                                         class="btg-input btg-select w-full" required data-validate="required">
                                     <option value="">Selecione sua instituição...</option>
-                                    <option value="itau">Itaú Unibanco</option>
-                                    <option value="bradesco">Bradesco</option>
-                                    <option value="santander">Santander</option>
-                                    <option value="bb">Banco do Brasil</option>
-                                    <option value="caixa">Caixa Econômica Federal</option>
-                                    <option value="btg">BTG Pactual</option>
-                                    <option value="safra">Banco Safra</option>
-                                    <option value="votorantim">Banco Votorantim</option>
+                                    <option data-api-option ="1681" value="itau">Itaú Unibanco</option>
+                                    <option data-api-option ="1682" value="bradesco">Bradesco</option>
+                                    <option data-api-option ="1683" value="santander">Santander</option>
+                                    <option data-api-option ="1684" value="bb">Banco do Brasil</option>
+                                    <option data-api-option ="1685" value="caixa">Caixa Econômica Federal</option>
+                                    <option data-api-option ="1686" value="btg">BTG Pactual</option>
+                                    <option data-api-option ="1687" value="safra">Banco Safra</option>
+                                    <option data-api-option ="1688" value="votorantim">Banco Votorantim</option>
                                 </select>
                                 <p class="text-xs text-gray-500 mt-1">Conta bancária deve estar no mesmo CNPJ da empresa</p>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
@@ -784,14 +906,14 @@
                             <div>
                                 <label class="btg-label">Aporte Inicial Previsto *</label>
                                 <select name="aporte" id="aporte" 
-                                        class="btg-input btg-select w-full" required data-validate="required">
+                                        class="btg-input btg-select w-full" required data-api-entry=deal data-api-field="9cc2abc988e0d228d4ba2262bfbbc7aa43a2fae0" data-validate="required">
                                     <option value="">Selecione a faixa de valor...</option>
-                                    <option value="0-100k">Até R$ 100.000</option>
-                                    <option value="100k-300k">R$ 100.000 - R$ 300.000</option>
-                                    <option value="300k-1m">R$ 300.000 - R$ 1.000.000</option>
-                                    <option value="1m-5m">R$ 1.000.000 - R$ 5.000.000</option>
-                                    <option value="5m-25m">R$ 5.000.000 - R$ 25.000.000</option>
-                                    <option value="25m+">Acima de R$ 25.000.000</option>
+                                    <option data-api-option ="1689" value="0-100k">Até R$ 100.000</option>
+                                    <option data-api-option ="1690" value="100k-300k">R$ 100.000 - R$ 300.000</option>
+                                    <option data-api-option ="1691" value="300k-1m">R$ 300.000 - R$ 1.000.000</option>
+                                    <option data-api-option ="1692" value="1m-5m">R$ 1.000.000 - R$ 5.000.000</option>
+                                    <option data-api-option ="1693" value="5m-25m">R$ 5.000.000 - R$ 25.000.000</option>
+                                    <option data-api-option ="1694" value="25m+">Acima de R$ 25.000.000</option>
                                 </select>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
@@ -802,13 +924,13 @@
                             <label class="btg-label">Já possui assessor de investimentos?</label>
                             <div class="mt-3 space-y-3">
                                 <div class="flex items-center">
-                                    <input id="assessor-sim" name="possui-assessor" type="radio" value="sim" 
+                                    <input id="assessor-sim" name="possui-assessor" type="radio" value="sim" data-api-entry=deal data-api-field="2bf436cfdc6d90799b014135617855fb701fff52" data-api-option ="1695"
                                            class="h-4 w-4 text-blue-500 border-gray-300 focus:ring-blue-500 focus:ring-2"
                                            onchange="toggleAssessorField(true)">
                                     <label for="assessor-sim" class="ml-3 text-sm text-gray-700 cursor-pointer font-medium">Sim</label>
                                 </div>
                                 <div class="flex items-center">
-                                    <input id="assessor-nao" name="possui-assessor" type="radio" value="nao" 
+                                    <input id="assessor-nao" name="possui-assessor" type="radio" value="nao" data-api-entry=deal data-api-field="2bf436cfdc6d90799b014135617855fb701fff52" data-api-option ="1696"
                                            class="h-4 w-4 text-blue-500 border-gray-300 focus:ring-blue-500 focus:ring-2"
                                            onchange="toggleAssessorField(false)">
                                     <label for="assessor-nao" class="ml-3 text-sm text-gray-700 cursor-pointer font-medium">Não</label>
@@ -832,13 +954,13 @@
                             <label class="btg-label">Interesse em operações de câmbio? *</label>
                             <div class="mt-3 space-y-3">
                                 <div class="flex items-center">
-                                    <input id="cambio-sim" name="cambio" type="radio" value="sim" 
+                                    <input id="cambio-sim" name="cambio" type="radio" value="sim" data-api-entry=deal data-api-field="8b9c291db06de2b6097467549c948ba914f3b974" data-api-option ="1679"
                                            class="h-4 w-4 text-blue-500 border-gray-300 focus:ring-blue-500 focus:ring-2"
                                            required data-validate="required">
                                     <label for="cambio-sim" class="ml-3 text-sm text-gray-700 cursor-pointer font-medium">Sim, tenho interesse</label>
                                 </div>
                                 <div class="flex items-center">
-                                    <input id="cambio-nao" name="cambio" type="radio" value="nao" 
+                                    <input id="cambio-nao" name="cambio" type="radio" value="nao" data-api-entry=deal data-api-field="8b9c291db06de2b6097467549c948ba914f3b974" data-api-option ="1680"
                                            class="h-4 w-4 text-blue-500 border-gray-300 focus:ring-blue-500 focus:ring-2"
                                            required data-validate="required">
                                     <label for="cambio-nao" class="ml-3 text-sm text-gray-700 cursor-pointer font-medium">Não tenho interesse no momento</label>
@@ -866,7 +988,7 @@
                                 <label class="btg-label">Contrato Social da Empresa</label>
                                 <input type="file" name="contrato-social" id="contrato-social" 
                                        class="btg-file-input"
-                                       accept=".pdf,.jpg,.jpeg,.png">
+                                       accept=".pdf,.jpg,.jpeg,.png,.gif,.bmp,.tiff">
                                 <p class="text-xs text-gray-500 mt-1">Contrato social atualizado da empresa</p>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
@@ -875,7 +997,7 @@
                                 <label class="btg-label">Documentos dos Representantes Legais</label>
                                 <input type="file" name="doc-representantes" id="doc-representantes" 
                                        class="btg-file-input"
-                                       accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                       accept=".pdf,.jpg,.jpeg,.png,.gif,.bmp,.tiff" multiple>
                                 <p class="text-xs text-gray-500 mt-1">RG, CPF e comprovante de endereço dos administradores</p>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
@@ -884,7 +1006,7 @@
                                 <label class="btg-label">Documentos dos Usuários Master</label>
                                 <input type="file" name="doc-masters" id="doc-masters" 
                                        class="btg-file-input"
-                                       accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                       accept=".pdf,.jpg,.jpeg,.png,.gif,.bmp,.tiff" multiple>
                                 <p class="text-xs text-gray-500 mt-1">Documentos dos usuários autorizados a movimentar a conta</p>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
@@ -895,12 +1017,12 @@
                             <label class="btg-label">A empresa possui procurador(a)?</label>
                             <div class="mt-3 space-y-3">
                                 <div class="flex items-center">
-                                    <input id="procurador-sim" name="procurador" type="radio" value="sim" 
+                                    <input id="procurador-sim" name="procurador" type="radio" value="sim" data-api-entry=organization data-api-field="f6b1550ca43eb16be3467fb6697dd12aac0ab371" data-api-option="1673"
                                            class="h-4 w-4 text-blue-500 border-gray-300 focus:ring-blue-500 focus:ring-2">
                                     <label for="procurador-sim" class="ml-3 text-sm text-gray-700 cursor-pointer font-medium">Sim</label>
                                 </div>
                                 <div class="flex items-center">
-                                    <input id="procurador-nao" name="procurador" type="radio" value="nao" 
+                                    <input id="procurador-nao" name="procurador" type="radio" value="nao" data-api-entry=organization data-api-field="f6b1550ca43eb16be3467fb6697dd12aac0ab371" data-api-option="1674"
                                            class="h-4 w-4 text-blue-500 border-gray-300 focus:ring-blue-500 focus:ring-2">
                                     <label for="procurador-nao" class="ml-3 text-sm text-gray-700 cursor-pointer font-medium">Não</label>
                                 </div>
@@ -911,7 +1033,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                             <div>
                                 <label class="btg-label">Patrimônio Líquido da Empresa</label>
-                                <input type="text" name="patrimonio" id="patrimonio" placeholder="R$ 1.000.000,00" 
+                                <input type="text" name="patrimonio" id="patrimonio" placeholder="R$ 1.000.000,00" data-api-entry=organization data-api-field="5726324b1461e2b20e2877995d00b18758a6889e"
                                        class="btg-input w-full" data-validate="currency">
                                 <p class="text-xs text-gray-500 mt-1">Valor aproximado do patrimônio líquido atual</p>
                                 <div class="validation-message text-sm mt-1 hidden"></div>
@@ -926,8 +1048,9 @@
                             </div>
                         </div>
 
-                        <!-- Botão de Envio -->
-                        <div class="mt-8">
+                        <!-- Botões de Envio e Debug -->
+                        <div class="mt-8 space-y-4">
+                            <!-- Botão Principal -->
                             <button type="submit" id="submit-btn" 
                                     class="btg-submit-button w-full">
                                 <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1211,21 +1334,21 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
                                 <label class="btg-label">Nome Completo *</label>
-                                <input type="text" name="user_name_${index}" required
+                                <input type="text" name="user_name_${index}" required data-api-entry=person data-api-field="name"
                                        class="btg-input w-full"
                                        placeholder="Nome do usuário" data-validate="required">
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
                             <div>
                                 <label class="btg-label">Telefone *</label>
-                                <input type="tel" name="user_phone_${index}" required
+                                <input type="tel" name="user_phone_${index}" required data-api-entry=person data-api-field="phone"
                                        class="btg-input w-full user-phone"
                                        placeholder="(11) 99999-9999" data-validate="phone">
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
                             <div>
                                 <label class="btg-label">E-mail *</label>
-                                <input type="email" name="user_email_${index}" required
+                                <input type="email" name="user_email_${index}" required data-api-entry=person data-api-field="email"
                                        class="btg-input w-full"
                                        placeholder="email@empresa.com.br" data-validate="email">
                                 <div class="validation-message text-sm mt-1 hidden"></div>
@@ -1257,21 +1380,21 @@
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
                                 <label class="btg-label">Nome Completo *</label>
-                                <input type="text" name="rep_name_${index}" required
+                                <input type="text" name="rep_name_${index}" required data-api-entry=person data-api-field="name"
                                        class="btg-input w-full"
                                        placeholder="Nome do representante" data-validate="required">
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
                             <div>
                                 <label class="btg-label">Telefone *</label>
-                                <input type="tel" name="rep_phone_${index}" required
+                                <input type="tel" name="rep_phone_${index}" required data-api-entry=person data-api-field="phone"
                                        class="btg-input w-full rep-phone"
                                        placeholder="(11) 88888-8888" data-validate="phone">
                                 <div class="validation-message text-sm mt-1 hidden"></div>
                             </div>
                             <div>
                                 <label class="btg-label">E-mail *</label>
-                                <input type="email" name="rep_email_${index}" required
+                                <input type="email" name="rep_email_${index}" required data-api-entry=person data-api-field="email"
                                        class="btg-input w-full"
                                        placeholder="email@empresa.com.br" data-validate="email">
                                 <div class="validation-message text-sm mt-1 hidden"></div>
@@ -1382,6 +1505,70 @@
 
                 // Melhorar aparência dos selects
                 this.enhanceSelectElements();
+                
+                // Configurar validação de arquivos
+                this.setupFileValidation();
+            }
+
+            // Configurar validação de arquivos
+            setupFileValidation() {
+                const fileInputs = document.querySelectorAll('input[type="file"]');
+                
+                fileInputs.forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        this.validateFiles(e.target);
+                    });
+                });
+            }
+
+            // Validar arquivos selecionados
+            validateFiles(input) {
+                const files = input.files;
+                const maxSize = 10 * 1024 * 1024; // 10MB
+                const allowedTypes = ['pdf', 'jpg', 'jpeg', 'png', 'gif', 'bmp', 'tiff'];
+                let isValid = true;
+                let errorMessage = '';
+
+                if (files && files.length > 0) {
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        
+                        // Verificar tamanho
+                        if (file.size > maxSize) {
+                            isValid = false;
+                            errorMessage = `Arquivo "${file.name}" é muito grande. Máximo: 10MB`;
+                            break;
+                        }
+                        
+                        // Verificar tipo
+                        const extension = file.name.split('.').pop().toLowerCase();
+                        if (!allowedTypes.includes(extension)) {
+                            isValid = false;
+                            errorMessage = `Tipo de arquivo "${extension}" não permitido. Use: PDF, JPG, PNG, GIF, BMP ou TIFF`;
+                            break;
+                        }
+                    }
+                    
+                    if (isValid) {
+                        // Mostrar nome(s) do(s) arquivo(s) selecionado(s)
+                        const fileNames = Array.from(files).map(f => f.name).join(', ');
+                        this.updateFieldValidation(input, true, `Arquivo(s) selecionado(s): ${fileNames}`);
+                        
+                        // Adicionar classe de sucesso
+                        input.classList.remove('border-red-500');
+                        input.classList.add('border-green-500');
+                    } else {
+                        this.updateFieldValidation(input, false, errorMessage);
+                        // Limpar seleção inválida
+                        input.value = '';
+                        input.classList.remove('border-green-500');
+                        input.classList.add('border-red-500');
+                    }
+                } else {
+                    // Limpar validação quando nenhum arquivo selecionado
+                    this.updateFieldValidation(input, true, '');
+                    input.classList.remove('border-red-500', 'border-green-500');
+                }
             }
 
             // Melhorar elementos select
@@ -1491,7 +1678,7 @@
             }
 
             // Processar envio do formulário
-            handleSubmit() {
+            async handleSubmit() {
                 const submitBtn = document.getElementById('submit-btn');
                 const spinner = document.getElementById('loading-spinner');
                 
@@ -1510,19 +1697,341 @@
                     return;
                 }
 
-                // Animação de envio
-                submitBtn.disabled = true;
-                spinner.classList.remove('hidden');
-                submitBtn.textContent = 'Processando...';
+                // Gerar dados mapeados para Pipedrive
+                const pipedriveData = mapFormToPipedriveAPI();
+                console.log('Dados para enviar ao Pipedrive:', pipedriveData);
+
+                // Verificar se há arquivos para enviar
+                const fileInputs = this.form.querySelectorAll('input[type="file"]');
+                let hasFiles = false;
                 
-                // Simular processamento
-                setTimeout(() => {
-                    this.showNotification('Solicitação enviada com sucesso! Nossa equipe entrará em contato em breve.', 'success');
-                    submitBtn.disabled = false;
-                    spinner.classList.add('hidden');
-                    submitBtn.innerHTML = '<svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg><span>Solicitação Enviada!</span>';
-                    submitBtn.classList.add('bg-green-500', 'hover:bg-green-600');
-                }, 3000);
+                fileInputs.forEach(input => {
+                    if (input.files && input.files.length > 0) {
+                        hasFiles = true;
+                    }
+                });
+
+                // Mostrar loader
+                this.showLoader();
+                
+                try {
+                    let response;
+                    
+                    if (hasFiles) {
+                        // Envio com arquivos - usar FormData
+                        console.log('� Enviando formulário com arquivos...');
+                        
+                        const formData = new FormData();
+                        
+                        // Adicionar dados JSON
+                        formData.append('formData', JSON.stringify(pipedriveData));
+                        
+                        // Adicionar arquivos
+                        let fileCount = 0;
+                        fileInputs.forEach(input => {
+                            if (input.files && input.files.length > 0) {
+                                // Para campos com múltiplos arquivos
+                                if (input.multiple) {
+                                    for (let i = 0; i < input.files.length; i++) {
+                                        formData.append(`${input.name}`, input.files[i]);
+                                        fileCount++;
+                                    }
+                                } else {
+                                    formData.append(input.name, input.files[0]);
+                                    fileCount++;
+                                }
+                                console.log(`📎 Arquivo(s) adicionado(s) para ${input.name}:`, input.files);
+                            }
+                        });
+                        
+                        console.log(`📤 Enviando ${fileCount} arquivo(s) junto com os dados do formulário`);
+                        
+                        response = await fetch('/process-form', {
+                            method: 'POST',
+                            body: formData  // Não definir Content-Type, deixar o browser definir
+                        });
+                        
+                    } else {
+                        // Envio sem arquivos - usar JSON tradicional
+                        console.log('📤 Enviando apenas dados JSON (sem arquivos)');
+                        
+                        response = await fetch('/process-form', {
+                            method: 'POST',
+                            headers: { 
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify(pipedriveData)
+                        });
+                    }
+
+                    console.log('📥 Resposta do servidor - Status:', response.status, response.statusText);
+                    
+                    const result = await response.json();
+                    console.log('📋 Dados da resposta:', result);
+                    
+                    // Esconder loader
+                    this.hideLoader();
+                    
+                    if (response.ok && result.success) {
+                        console.log('✅ Processamento bem-sucedido!');
+                        
+                        // Log de anexos se houver
+                        if (result.data && result.data.attachments && result.data.attachments.length > 0) {
+                            const successfulAttachments = result.data.attachments.filter(att => att.success);
+                            const failedAttachments = result.data.attachments.filter(att => !att.success);
+                            
+                            console.log(`📎 Anexos processados: ${successfulAttachments.length} sucessos, ${failedAttachments.length} falhas`);
+                            
+                            if (failedAttachments.length > 0) {
+                                failedAttachments.forEach(att => {
+                                    console.warn(`⚠️ Falha no anexo ${att.filename}: ${att.error || 'Erro desconhecido'}`);
+                                });
+                            }
+                        }
+                        
+                        // Sucesso - mostrar modal de sucesso
+                        this.showResultModal(true, result);
+                    } else {
+                        console.log('❌ Erro no processamento:', result);
+                        // Erro - mostrar modal de erro
+                        this.showResultModal(false, result);
+                    }
+                    
+                } catch (error) {
+                    console.error('🚫 Erro na requisição:', error);
+                    
+                    // Esconder loader
+                    this.hideLoader();
+                    
+                    // Mostrar modal de erro
+                    this.showResultModal(false, {
+                        error: 'Erro de conexão. Verifique sua internet e tente novamente.',
+                        details: error.message
+                    });
+                }
+            }
+
+            // Mostrar loader
+            showLoader() {
+                const loader = document.createElement('div');
+                loader.id = 'submission-loader';
+                loader.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 submission-loader modal-backdrop';
+                loader.innerHTML = `
+                    <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 text-center modal-content shadow-2xl">
+                        <div class="loader-spinner rounded-full h-16 w-16 border-4 border-btg-blue border-t-transparent mx-auto mb-4"></div>
+                        <h3 class="text-xl font-semibold text-btg-navy mb-2">Processando sua solicitação</h3>
+                        <p class="text-btg-gray mb-4">Aguarde enquanto criamos seu perfil no sistema...</p>
+                        <div class="bg-gray-200 rounded-full h-2 overflow-hidden">
+                            <div class="progress-bar-animated h-2 rounded-full" style="width: 70%"></div>
+                        </div>
+                        <p class="text-xs text-btg-gray mt-2">Isso pode levar alguns segundos...</p>
+                    </div>
+                `;
+                document.body.appendChild(loader);
+            }
+
+            // Esconder loader
+            hideLoader() {
+                const loader = document.getElementById('submission-loader');
+                if (loader) {
+                    loader.remove();
+                }
+            }
+
+            // Mostrar modal de resultado
+            showResultModal(success, data) {
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 modal-backdrop';
+                
+                if (success) {
+                    // Modal de sucesso - Design bancário elegante e discreto
+                    modal.innerHTML = `
+                        <div class="bg-white rounded-xl w-full mx-4 modal-content shadow-2xl border border-gray-100 responsive-modal">
+                            <!-- Header com logo BTG -->
+                            <div class="bg-gradient-to-r rounded-xl from-btg-blue to-btg-blue-light px-6 py-6 text-white text-center">
+                                <div class="flex items-center justify-center mb-4">
+                                    <img src="/static/invest.png" alt="BTG Pactual" class="h-10 w-auto opacity-90 brightness-0 invert">
+                                </div>
+                                <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-3 success-pulse">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <h2 class="text-xl font-bold mb-2">Solicitação Enviada com Sucesso!</h2>
+                                <p class="text-blue-100 text-sm">Seus dados foram recebidos e estão sendo processados.</p>
+                            </div>
+
+                            <!-- Conteúdo principal -->
+                            <div class="px-6 py-6 flex-1">
+                                <!-- Próximos passos -->
+                                <div class="space-y-3">
+                                    <h3 class="text-base font-semibold text-btg-navy mb-4 text-center">Próximos Passos</h3>
+                                    
+                                    <div class="space-y-3">
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg border-l-4 border-btg-blue">
+                                            <div class="w-8 h-8 bg-btg-blue text-white rounded-full flex items-center justify-center font-semibold mr-3 text-sm">
+                                                1
+                                            </div>
+                                            <div class="flex-1">
+                                                <h4 class="font-semibold text-btg-navy text-sm">Análise da Solicitação</h4>
+                                                <p class="text-btg-gray text-xs">Nossa equipe técnica analisará todos os dados enviados</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg border-l-4 border-btg-blue">
+                                            <div class="w-8 h-8 bg-btg-blue text-white rounded-full flex items-center justify-center font-semibold mr-3 text-sm">
+                                                2
+                                            </div>
+                                            <div class="flex-1">
+                                                <h4 class="font-semibold text-btg-navy text-sm">Confirmação por E-mail</h4>
+                                                <p class="text-btg-gray text-xs">Você receberá um e-mail de confirmação com detalhes</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-center p-3 bg-gray-50 rounded-lg border-l-4 border-btg-blue">
+                                            <div class="w-8 h-8 bg-btg-blue text-white rounded-full flex items-center justify-center font-semibold mr-3 text-sm">
+                                                3
+                                            </div>
+                                            <div class="flex-1">
+                                                <h4 class="font-semibold text-btg-navy text-sm">Contato Direto</h4>
+                                                <p class="text-btg-gray text-xs">Um consultor entrará em contato em até 24 horas</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Informações sobre processamento -->
+                                    ${(data.data && data.data.attachments && data.data.attachments.length > 0) || (data.data && data.data.notes && data.data.notes.length > 0) ? `
+                                        <div class="bg-green-50 border border-green-200 rounded-lg p-3 mt-4">
+                                            ${data.data.attachments && data.data.attachments.length > 0 ? `
+                                                <div class="flex items-center mb-2">
+                                                    <svg class="w-4 h-4 text-green-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                                                    </svg>
+                                                    <p class="text-xs text-green-800 font-medium">
+                                                        ${data.data.attachments.filter(att => att.success).length} documento(s) anexado(s) com sucesso
+                                                    </p>
+                                                </div>
+                                            ` : ''}
+                                            ${data.data.notes && data.data.notes.length > 0 ? `
+                                                <div class="flex items-center">
+                                                    <svg class="w-4 h-4 text-blue-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
+                                                    </svg>
+                                                    <p class="text-xs text-blue-800 font-medium">
+                                                        ${data.data.notes.filter(note => note.success).length} nota(s) criada(s) no negócio
+                                                    </p>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    ` : ''}
+                                    
+                                    <!-- Informação adicional -->
+                                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-4">
+                                        <div class="flex items-center">
+                                            <svg class="w-4 h-4 text-btg-blue mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                                            </svg>
+                                            <p class="text-xs text-btg-navy font-medium">
+                                                Mantenha seus dados de contato atualizados para um atendimento mais eficiente.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer elegante -->
+                            <div class="bg-gray-50 px-6 rounded-xl py-4 border-t border-gray-200">
+                                <button onclick="this.closest('.fixed').remove();location.reload()" 
+                                        class="btg-submit-button w-full py-3 text-base font-medium shadow-lg hover:shadow-xl transition-all duration-300">
+                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    Finalizar
+                                </button>
+                                
+                                <p class="text-center text-xs text-gray-500 mt-3">
+                                    BTG Pactual • Soluções Financeiras Empresariais
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Modal de erro
+                    modal.innerHTML = `
+                        <div class="bg-white rounded-lg p-8 w-full modal-content shadow-2xl responsive-modal-error">
+                            <div class="text-center mb-6">
+                                <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 mb-4">
+                                    <svg class="h-8 w-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16c-.77.833.192 2.5 1.732 2.5z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-btg-navy mb-2">❌ Erro no Processamento</h3>
+                                <p class="text-btg-gray">Ocorreu um problema ao processar sua solicitação.</p>
+                            </div>
+                            
+                            <div class="bg-red-50 border-l-4 border-red-400 rounded-r-lg p-4 mb-6">
+                                <h4 class="font-semibold text-red-800 mb-2 flex items-center">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    Detalhes do Erro:
+                                </h4>
+                                <p class="text-sm text-red-700 mb-3">${data.error || data.message || 'Erro desconhecido'}</p>
+                                ${data.data?.errors?.length > 0 ? `
+                                    <div class="mt-3">
+                                        <p class="font-medium text-red-800 mb-2">Erros específicos:</p>
+                                        <ul class="text-sm text-red-700 space-y-1">
+                                            ${data.data.errors.map(error => `<li class="flex items-center"><span class="w-4 h-4 bg-red-500 text-white rounded-full flex items-center justify-center text-xs mr-2">!</span>${error}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            
+                            <div class="bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg p-4 mb-6">
+                                <h4 class="font-semibold text-yellow-800 mb-3 flex items-center">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    O que fazer:
+                                </h4>
+                                <ul class="text-sm text-yellow-700 space-y-2">
+                                    <li class="flex items-center">
+                                        <span class="w-6 h-6 bg-yellow-500 text-white rounded-full flex items-center justify-center text-xs mr-3">1</span>
+                                        Verifique sua conexão com a internet
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-6 h-6 bg-yellow-500 text-white rounded-full flex items-center justify-center text-xs mr-3">2</span>
+                                        Tente novamente em alguns minutos
+                                    </li>
+                                    <li class="flex items-center">
+                                        <span class="w-6 h-6 bg-yellow-500 text-white rounded-full flex items-center justify-center text-xs mr-3">3</span>
+                                        Se o problema persistir, entre em contato conosco
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="flex justify-center space-x-4">
+                                <button onclick="this.closest('.fixed').remove()" 
+                                        class="px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors shadow-md">
+                                    <svg class="w-5 h-5 mr-2 inline" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    Fechar
+                                </button>
+                                <button onclick="this.closest('.fixed').remove(); document.querySelector('form').dispatchEvent(new Event('submit', {bubbles: true}))" 
+                                        class="btg-submit-button px-6 py-3 shadow-lg">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    Tentar Novamente
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                document.body.appendChild(modal);
             }
 
             // Mostrar notificação
@@ -1573,12 +2082,40 @@
             }
         });
 
-        // Adicionar animação de fadeOut para notificações
+        // Adicionar animação de fadeOut para notificações e CSS responsivo para modals
         const style = document.createElement('style');
         style.textContent = `
             @keyframes fadeOut {
                 from { opacity: 1; transform: translateY(0); }
                 to { opacity: 0; transform: translateY(-20px); }
+            }
+
+            /* Modal Responsivo - Escala dinâmica baseada na altura da tela */
+            .responsive-modal {
+                max-width: min(90vw, 500px);
+                max-height: min(85vh, 850px);
+                transform-origin: center;
+                animation: modalScale 0.3s ease-out;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .responsive-modal-error {
+                max-width: min(90vw, 600px);
+                max-height: min(85vh, 500px);
+                transform-origin: center;
+                animation: modalScale 0.3s ease-out;
+            }
+
+            @keyframes modalScale {
+                from { 
+                    opacity: 0; 
+                    transform: scale(0.95) translateY(10px); 
+                }
+                to { 
+                    opacity: 1; 
+                    transform: scale(1) translateY(0); 
+                }
             }
         `;
         document.head.appendChild(style);
@@ -1600,6 +2137,428 @@
 
         // Disponibilizar função globalmente
         window.toggleAssessorField = toggleAssessorField;
+
+        /**
+         * Função para mapear dados do formulário para Pipedrive API
+         * 
+         * Exemplo de estrutura de saída:
+         * {
+         *   "organization": {
+         *     "4daa1b6c62aed06a231760fd907b1ce912165346": "12.345.678/0001-90",
+         *     "name": "Empresa Exemplo LTDA",
+         *     "029d26fb70b1fa6c500d8a3b2b3c120cf87bf785": "1675",
+         *     "0350adfead1bbe3c974d3f4a13f0e2e543b2bb46": "1237"
+         *   },
+         *   "person": {
+         *     "contact": [{
+         *       "name": "João Silva",
+         *       "email": "joao@empresa.com",
+         *       "phone": "(11) 99999-9999"
+         *     }],
+         *     "user": [{
+         *       "name": "Maria User",
+         *       "email": "maria@empresa.com",
+         *       "phone": "(11) 88888-8888"
+         *     }],
+         *     "representative": [{
+         *       "name": "Carlos Rep",
+         *       "email": "carlos@empresa.com",
+         *       "phone": "(11) 77777-7777"
+         *     }]
+         *   },
+         *   "deal": {
+         *     "f683b2015696cbe4ae8267e7b5ac7ad36a8cc0e7": "1681",
+         *     "2bf436cfdc6d90799b014135617855fb701fff52": "1695",
+         *     "8b9c291db06de2b6097467549c948ba914f3b974": "1679"
+         *   }
+         * }
+         */
+        function mapFormToPipedriveAPI() {
+            const form = document.getElementById('company-form');
+            const formData = new FormData(form);
+            
+            // Estrutura de dados para Pipedrive (formato correto para o backend)
+            const pipedriveData = {
+                organization: {},
+                contact: {},
+                users: [],
+                representatives: [],
+                deal: {}
+            };
+
+            // Função auxiliar para obter valor de option selecionado
+            function getSelectedOptionValue(element) {
+                if (element.type === 'radio' && element.checked) {
+                    return element.getAttribute('data-api-option');
+                } else if (element.tagName === 'SELECT' && element.value) {
+                    const selectedOption = element.querySelector(`option[value="${element.value}"]`);
+                    return selectedOption ? selectedOption.getAttribute('data-api-option') : element.value;
+                }
+                return null;
+            }
+
+            // Mapear todos os campos com data-api-entry
+            const apiFields = form.querySelectorAll('[data-api-entry][data-api-field]');
+            console.log('🔍 Total de campos API encontrados:', apiFields.length);
+            console.log('🔍 Campos API:', Array.from(apiFields).map(f => ({
+                name: f.name,
+                value: f.value,
+                entry: f.getAttribute('data-api-entry'),
+                field: f.getAttribute('data-api-field'),
+                type: f.type || f.tagName
+            })));
+            
+            apiFields.forEach(field => {
+                const apiEntry = field.getAttribute('data-api-entry');
+                const apiField = field.getAttribute('data-api-field');
+                const apiOption = field.getAttribute('data-api-option');
+                let value = null;
+
+                // Determinar o valor baseado no tipo de campo
+                if (field.type === 'radio') {
+                    if (field.checked) {
+                        value = apiOption || field.value;
+                    } else {
+                        return; // Pular radio buttons não selecionados
+                    }
+                } else if (field.tagName === 'SELECT') {
+                    if (field.value) {
+                        const selectedOption = field.querySelector(`option[value="${field.value}"]`);
+                        value = selectedOption ? (selectedOption.getAttribute('data-api-option') || field.value) : field.value;
+                    }
+                } else {
+                    value = field.value.trim();
+                }
+
+                // Só adicionar se há valor
+                if (value) {
+                    // Adicionar aos dados baseado no tipo de entrada
+                    if (apiEntry === 'organization') {
+                        pipedriveData.organization[apiField] = value;
+                    } else if (apiEntry === 'person') {
+                        // Para pessoas, precisamos agrupar por contexto (contato principal, usuários, representantes)
+                        const fieldName = field.name;
+                        
+                        if (fieldName.startsWith('user_')) {
+                            // Usuários dinâmicos
+                            const match = fieldName.match(/user_(.+)_(\d+)$/);
+                            console.log('🔍 Processando campo de usuário:', { fieldName, match, value });
+                            
+                            if (match) {
+                                const fieldType = match[1]; // name, email, phone, etc.
+                                const index = parseInt(match[2]);
+                                
+                                // Garantir que existe o usuário no índice específico
+                                while (pipedriveData.users.length <= index) {
+                                    pipedriveData.users.push({});
+                                }
+                                
+                                pipedriveData.users[index][fieldType] = value;
+                                console.log('✅ Campo de usuário mapeado:', `users[${index}].${fieldType}`, '=', value);
+                            }
+                        } else if (fieldName.startsWith('rep_')) {
+                            // Representantes dinâmicos
+                            const match = fieldName.match(/rep_(.+)_(\d+)$/);
+                            console.log('🔍 Processando campo de representante:', { fieldName, match, value });
+                            
+                            if (match) {
+                                const fieldType = match[1]; // name, email, phone, etc.
+                                const index = parseInt(match[2]);
+                                
+                                // Garantir que existe o representante no índice específico
+                                while (pipedriveData.representatives.length <= index) {
+                                    pipedriveData.representatives.push({});
+                                }
+                                
+                                pipedriveData.representatives[index][fieldType] = value;
+                                console.log('✅ Campo de representante mapeado:', `representatives[${index}].${fieldType}`, '=', value);
+                            }
+                        } else {
+                            // Contato principal (campos sem prefixo user_ ou rep_)
+                            console.log('🔍 Processando campo de contato:', {
+                                fieldName,
+                                value,
+                                apiField,
+                                apiEntry
+                            });
+                            
+                            if (['nome-contato', 'email', 'telefone'].includes(fieldName)) {
+                                // Mapear nomes de campos do HTML para API
+                                const fieldMap = {
+                                    'nome-contato': 'name',
+                                    'email': 'email',
+                                    'telefone': 'phone'
+                                };
+                                
+                                const mappedField = fieldMap[fieldName];
+                                if (mappedField) {
+                                    pipedriveData.contact[mappedField] = value;
+                                    console.log('✅ Campo de contato mapeado:', mappedField, '=', value);
+                                }
+                            } else {
+                                // Usar o apiField diretamente para outros campos do contato
+                                pipedriveData.contact[apiField] = value;
+                                console.log('✅ Campo de contato direto:', apiField, '=', value);
+                            }
+                        }
+                    } else if (apiEntry === 'deal') {
+                        pipedriveData.deal[apiField] = value;
+                    }
+                }
+            });
+
+            // Adicionar campos especiais que não têm mapeamento direto
+            if (formData.get('codigo-assessor')) {
+                pipedriveData.deal['codigo_assessor'] = formData.get('codigo-assessor');
+                // Também adicionar no nível raiz para criação de notas
+                pipedriveData['codigo-assessor'] = formData.get('codigo-assessor');
+            }
+
+            if (formData.get('observacoes')) {
+                pipedriveData.deal['observacoes'] = formData.get('observacoes');
+                // Também adicionar no nível raiz para criação de notas
+                pipedriveData['observacoes'] = formData.get('observacoes');
+            }
+
+            // Limpar objetos vazios
+            if (Object.keys(pipedriveData.contact).length === 0) {
+                delete pipedriveData.contact;
+            }
+            
+            // Limpar arrays vazios de users e representatives
+            pipedriveData.users = pipedriveData.users.filter(user => 
+                user && Object.keys(user).length > 0
+            );
+            
+            pipedriveData.representatives = pipedriveData.representatives.filter(rep => 
+                rep && Object.keys(rep).length > 0
+            );
+
+            console.log('🎯 Dados finais mapeados:', {
+                contact: pipedriveData.contact,
+                users: pipedriveData.users,
+                representatives: pipedriveData.representatives,
+                organization: pipedriveData.organization,
+                deal: pipedriveData.deal
+            });
+
+            return pipedriveData;
+        }
+
+        // Função para gerar JSON formatado dos dados do Pipedrive
+        function getPipedriveJSON() {
+            const data = mapFormToPipedriveAPI();
+            return JSON.stringify(data, null, 2);
+        }
+
+        // Função para exibir os dados mapeados (útil para debug)
+        function showPipedriveMapping() {
+            const data = mapFormToPipedriveAPI();
+            console.log('Dados mapeados para Pipedrive:', data);
+            
+            // Criar modal para mostrar os dados
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-6 max-w-4xl max-h-[80vh] overflow-auto">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">Mapeamento Pipedrive API</h3>
+                        <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <pre class="bg-gray-100 p-4 rounded text-sm overflow-auto">${JSON.stringify(data, null, 2)}</pre>
+                    <div class="mt-4 flex space-x-2">
+                        <button onclick="navigator.clipboard.writeText('${JSON.stringify(data)}').then(() => alert('JSON copiado!'))" 
+                                class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                            Copiar JSON
+                        </button>
+                        <button onclick="console.log(${JSON.stringify(data)})" 
+                                class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+                            Log no Console
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Função para testar dados atuais do formulário
+        function testFormData() {
+            console.log('🧪 Testando dados atuais do formulário...');
+            
+            // Capturar dados do formulário atual
+            const currentData = mapFormToPipedriveAPI();
+            
+            // Exibir no console
+            console.log('📊 Dados capturados:', currentData);
+            
+            // Verificar se há dados de pessoas
+            let hasPersonData = false;
+            if (currentData.contact && Object.keys(currentData.contact).length > 0) {
+                hasPersonData = true;
+                console.log('✅ Dados de contato encontrados:', currentData.contact);
+            }
+            
+            if (currentData.users && currentData.users.length > 0) {
+                hasPersonData = true;
+                console.log('✅ Dados de usuários encontrados:', currentData.users);
+            }
+            
+            if (currentData.representatives && currentData.representatives.length > 0) {
+                hasPersonData = true;
+                console.log('✅ Dados de representantes encontrados:', currentData.representatives);
+            }
+            
+            if (!hasPersonData) {
+                console.log('⚠️ NENHUM dado de pessoa encontrado! Verifique se os campos estão preenchidos.');
+            }
+            
+            // Criar modal para mostrar os dados
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 modal-backdrop';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-6 max-w-4xl max-h-[80vh] overflow-auto modal-content shadow-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold text-btg-navy">🧪 Teste dos Dados do Formulário</h3>
+                        <button onclick="this.closest('.fixed').remove()" class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-blue-800 mb-2">Status dos Dados:</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center">
+                                    <span class="w-4 h-4 rounded-full ${currentData.contact && Object.keys(currentData.contact).length > 0 ? 'bg-green-500' : 'bg-red-500'} mr-3"></span>
+                                    <strong>Contato Principal:</strong> ${currentData.contact && Object.keys(currentData.contact).length > 0 ? Object.keys(currentData.contact).length + ' campos' : 'Nenhum dado'}
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-4 h-4 rounded-full ${currentData.users && currentData.users.length > 0 ? 'bg-green-500' : 'bg-red-500'} mr-3"></span>
+                                    <strong>Usuários:</strong> ${currentData.users ? currentData.users.length + ' usuários' : 'Nenhum dado'}
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-4 h-4 rounded-full ${currentData.representatives && currentData.representatives.length > 0 ? 'bg-green-500' : 'bg-red-500'} mr-3"></span>
+                                    <strong>Representantes:</strong> ${currentData.representatives ? currentData.representatives.length + ' representantes' : 'Nenhum dado'}
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-4 h-4 rounded-full ${currentData.organization && Object.keys(currentData.organization).length > 0 ? 'bg-green-500' : 'bg-red-500'} mr-3"></span>
+                                    <strong>Organização:</strong> ${currentData.organization && Object.keys(currentData.organization).length > 0 ? Object.keys(currentData.organization).length + ' campos' : 'Nenhum dado'}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <pre class="bg-gray-100 p-4 rounded text-xs overflow-auto max-h-96">${JSON.stringify(currentData, null, 2)}</pre>
+                        
+                        <div class="flex justify-end space-x-3">
+                            <button onclick="navigator.clipboard.writeText('${JSON.stringify(currentData).replace(/'/g, "\\'")}').then(() => alert('JSON copiado!'))" 
+                                    class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+                                📋 Copiar JSON
+                            </button>
+                            <button onclick="this.closest('.fixed').remove()" 
+                                    class="btg-submit-button px-6 py-2">
+                                Fechar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Função de teste para debug
+        async function testSubmission() {
+            console.log('🧪 Iniciando teste de envio...');
+            
+            // Dados mock para teste
+            const testData = {
+                "organization": {
+                    "name": "Empresa Teste LTDA",
+                    "cnpj": "12.345.678/0001-90",
+                    "razaoSocial": "Empresa de Teste para Integração LTDA",
+                    "patrimonio": "R$ 1.000.000,00",
+                    "endereco": "Rua Teste, 123"
+                },
+                "contact": {
+                    "name": "João Silva",
+                    "email": "joao.silva@empresateste.com.br",
+                    "phone": "(11) 99999-8888",
+                    "cargo": "Diretor Geral"
+                },
+                "users": [
+                    {
+                        "name": "Maria Santos",
+                        "email": "maria.santos@empresateste.com.br",
+                        "phone": "(11) 88888-7777"
+                    }
+                ],
+                "representatives": [
+                    {
+                        "name": "Carlos Oliveira",
+                        "email": "carlos.oliveira@assessoria.com.br",
+                        "phone": "(11) 77777-6666",
+                        "empresa": "Assessoria XYZ"
+                    }
+                ],
+                "deal": {
+                    "title": "Abertura de Conta - Empresa Teste LTDA",
+                    "value": 1000000
+                }
+            };
+
+            // Mostrar loader
+            const dynamicForm = new DynamicForm();
+            dynamicForm.showLoader();
+            
+            try {
+                console.log('📤 Enviando dados de teste para /process-form:', testData);
+                
+                const response = await fetch('/process-form', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                console.log('📥 Resposta do servidor - Status:', response.status, response.statusText);
+                
+                const result = await response.json();
+                console.log('📋 Dados da resposta:', result);
+                
+                // Esconder loader
+                dynamicForm.hideLoader();
+                
+                if (response.ok && result.success) {
+                    console.log('✅ Teste bem-sucedido!');
+                    dynamicForm.showResultModal(true, result);
+                } else {
+                    console.log('❌ Erro no teste:', result);
+                    dynamicForm.showResultModal(false, result);
+                }
+                
+            } catch (error) {
+                console.error('🚫 Erro no teste:', error);
+                dynamicForm.hideLoader();
+                dynamicForm.showResultModal(false, {
+                    error: 'Erro de conexão durante o teste.',
+                    details: error.message
+                });
+            }
+        }
+
+        // Disponibilizar funções globalmente
+        window.mapFormToPipedriveAPI = mapFormToPipedriveAPI;
+        window.getPipedriveJSON = getPipedriveJSON;
+        window.showPipedriveMapping = showPipedriveMapping;
+        window.testFormData = testFormData;
+        window.testSubmission = testSubmission;
     </script>
 
 </body>

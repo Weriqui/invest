@@ -1,0 +1,10 @@
+selenium>=4.22.0
+pypdf>=4.2.0
+Flask==2.3.3
+Flask-CORS==4.0.0
+api-pipedrive-python==1.1
+requests==2.31.0
+Werkzeug==2.3.7
+reportlab
+Pillow
+gunicorn
