@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: btg-investment-form
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.13
+      - key: FLASK_ENV
+        value: production
+    scaling:
+      minInstances: 1
+      maxInstances: 1
+    disk:
+      name: tmp-disk
+      mountPath: /tmp
+      sizeGB: 1
